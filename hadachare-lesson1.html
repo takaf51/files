@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>肌チャレ一回目オンラインレッスン</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #f6f2ee;
+    color: #2b2523;
+    line-height: 1.6;
+  }
+  main {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: 0 6px 24px rgba(60, 40, 30, .08);
+  }
+  .label { font-size: 13px; letter-spacing: .08em; color: #a0705c; margin: 0 0 6px; }
+  h1 { font-size: 22px; line-height: 1.4; margin: 0 0 18px; }
+  dl { margin: 0 0 24px; }
+  dt { font-size: 12px; color: #8a7d77; margin-top: 12px; }
+  dd { margin: 2px 0 0; font-size: 17px; font-weight: 600; }
+  dd.note { font-weight: 400; font-size: 15px; }
+  a.btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 15px 16px;
+    border-radius: 14px;
+    margin-top: 12px;
+  }
+  a.primary { background: #c4614a; color: #fff; }
+  a.secondary { background: transparent; color: #c4614a; border: 1.5px solid #c4614a; }
+  p.help { font-size: 13px; color: #8a7d77; margin: 18px 0 0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1d1917; color: #f1ebe7; }
+    main { background: #2a2421; box-shadow: none; }
+    dt, p.help { color: #a89b94; }
+    .label { color: #dfa08c; }
+    a.primary { background: #d9755e; }
+    a.secondary { color: #e8917b; border-color: #e8917b; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="label">オンラインレッスンのご案内</p>
+  <h1>肌チャレ一回目オンラインレッスン</h1>
+  <dl>
+    <dt>日時</dt>
+    <dd>2026年12月10日（木）10:00〜11:00</dd>
+    <dt>持ち物</dt>
+    <dd class="note">フェイスポインターを用意してください</dd>
+  </dl>
+
+  <a class="btn primary" href="hadachare-lesson1.ics">カレンダーに追加（iPhone・その他）</a>
+  <a class="btn secondary" id="google" href="#" target="_blank" rel="noopener">Googleカレンダーに追加</a>
+
+  <p class="help">ボタンを押すと予定の内容が表示されます。「カレンダーに追加」を選ぶと登録できます。</p>
+</main>
+<script>
+  // 10:00-11:00 JST = 01:00-02:00 UTC
+  var q = [
+    "action=TEMPLATE",
+    "text=" + encodeURIComponent("肌チャレ一回目オンラインレッスン"),
+    "dates=20261210T010000Z/20261210T020000Z",
+    "details=" + encodeURIComponent("フェイスポインターを用意してください\n\nZoom: https://example.com/zoom-dummy"),
+    "location=" + encodeURIComponent("https://example.com/zoom-dummy")
+  ].join("&");
+  document.getElementById("google").href = "https://calendar.google.com/calendar/render?" + q;
+</script>
+</body>
+</html>
